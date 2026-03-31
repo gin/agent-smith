@@ -8,9 +8,19 @@ import (
 
 func main() {
 	scanner := bufio.NewScanner(os.Stdin)
-	fmt.Print("Enter your message: ")
-	scanner.Scan()
-	userInput := scanner.Text()
+	fmt.Print("Enter a message: ")
+	getUserMessage := func() (string, bool) {
+		if !scanner.Scan() {
+			return "", false
+		}
+		return scanner.Text(), true
+	}
 
-	fmt.Printf("You entered: %s\n", userInput)
+	userMessage, ok := getUserMessage()
+	if !ok {
+		fmt.Println("\nNo message entered. Exiting.")
+		return
+	}
+
+	fmt.Printf("You entered: %s\n", userMessage)
 }
